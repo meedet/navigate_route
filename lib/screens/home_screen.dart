@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:navigate_route/screens/detail_screen.dart';
+import 'package:navigate_route/screens/third_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   static String routeName = '/';
@@ -19,13 +20,28 @@ class HomeScreen extends StatelessWidget {
                   context,
                   DetailScreen.routeName,
                   arguments: {
-                    'ItemId': 'Item-789',
-                    'massage': 'ข้อมูลจาก Named Route Args',
+                    'ItemId': 'Item1',
+                    'massage': 'Hello from Homescreen',
                   },
                 );
                 print('returned result: $result');
               },
               child: Text('Go to Detail Screen'),
+            ),
+            const SizedBox(height: 10),
+            ElevatedButton(
+              onPressed: () async {
+                final result = await Navigator.pushNamed(
+                  context,
+                  ThirdScreen.routeName,
+                  arguments: {
+                    'ItemId': 'Item2',
+                    'massage': 'Hello from Third Screen',
+                  },
+                );
+                print('returned result: $result');
+              },
+              child: Text('Go to Third Screen'),
             ),
           ],
         ),

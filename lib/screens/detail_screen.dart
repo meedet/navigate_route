@@ -7,7 +7,8 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)?.settings.arguments as Map<String,String>;
+    final args =
+        ModalRoute.of(context)?.settings.arguments as Map<String, String>;
     return Scaffold(
       appBar: AppBar(title: Text('Detail Screen')),
       body: Center(
@@ -18,7 +19,7 @@ class DetailScreen extends StatelessWidget {
             Text('Detail: ${args['massage']}'),
             ElevatedButton(
               onPressed: () {
-                Navigator.pop(context, 'item1 detail returned.');
+                Navigator.pop(context, 'Go back form Detail Screen.');
               },
               child: Text('Go Back'),
             ),
